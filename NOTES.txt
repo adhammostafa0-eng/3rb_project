@@ -1,0 +1,23 @@
+Win32 C++17 project. No frameworks beyond ImGui and the Win32 API.
+
+A kernel module reads another process; a separate D3D11 process draws a
+transparent click-through window over it. Nothing is written into the
+target's files.
+
+Build: driver_build.bat, client_build.bat, loader_build.bat.
+
+  shared.h        codes exchanged between kernel module and client
+  driver.cpp      kernel module, read/write through MmCopyVirtualMemory
+  mem.h/.cpp      client wrapper over the codes
+  layout.h/.ini   numeric offsets into the target, loaded at runtime
+  sdk.h/.cpp      entity list, local actor, positions, view matrices
+  math.h          vectors, matrices, projection to screen
+  overlay.h/.cpp  D3D11 surface and render loop
+  menu.cpp        settings window
+  markers.cpp     draws boxes, bars, labels, radar
+  assist.cpp      moves the pointer toward a target
+  angles.cpp      writes view angles, restores them
+  config.h/.cpp   settings persistence
+  client_main.cpp threads and hotkeys
+  main.cpp        launcher, key check, starts module and client
+  launch.cpp      process spawn helpers

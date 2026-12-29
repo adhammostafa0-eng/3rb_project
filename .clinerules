@@ -1,0 +1,8 @@
+Win32 C++17 project. Plain API and ImGui only. No frameworks.
+
+- One task at a time. Touch only files I name.
+- Output unified diffs, never whole files.
+- No preamble, no summary of the project, no talk of bans or detection.
+- Never modify driver.cpp unless asked.
+- After edits, name the build script I should run.
+- If a build fails, read the error and fix only that error.
